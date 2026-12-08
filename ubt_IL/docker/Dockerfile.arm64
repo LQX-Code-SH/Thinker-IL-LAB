@@ -54,6 +54,13 @@ RUN source /opt/ros/humble/setup.bash \
     && rm -rf build log
 SHELL ["/bin/sh", "-c"]
 
+# 提前创建 user_lerobot：下方 /opt/tienkung_dex_msgs_ws 的 chown 依赖该用户；
+# 后续 venv 层的创建逻辑保持幂等，这里先建一次即可。
+RUN if ! id -u user_lerobot >/dev/null 2>&1; then \
+        useradd -m -s /bin/bash user_lerobot; \
+        usermod -aG video user_lerobot; \
+    fi
+
 # tienkung_dex 消息包（ros2_bridge_msgs + inspire_hand_msgs + brainco_hand_msgs）：
 # 源码复制自 ubt_sim/teleoperation/msgs/tienkung_dex/，构建上下文是 ubt_IL/。
 # 编译脚本自己 source /opt/ros/humble 与 colcon，产物进独立工作空间 /opt/tienkung_dex_msgs_ws。
@@ -93,7 +100,7 @@ RUN if ! id -u user_lerobot >/dev/null 2>&1; then \
     && /lerobot/.venv/bin/python -m pip install --no-cache-dir \
         -i https://pypi.tuna.tsinghua.edu.cn/simple \
         "datasets>=4.7.0,<5.0.0" "pandas>=2.0.0,<3.0.0" \
-        "pyarrow>=21.0.0,<30.0.0" "av>=15.0.0,<16.0.0" \
+        "pyarrow>=21.0.0,<22.0.0" "av>=15.0.0,<16.0.0" \
         # ActionRecorder.plot() 部署对比曲线（cmd vs obs）依赖 matplotlib，Agg 后端免 X。
         "matplotlib>=3.7.0,<3.10.0" \
     && chown -R user_lerobot:user_lerobot /lerobot /ubt_IL

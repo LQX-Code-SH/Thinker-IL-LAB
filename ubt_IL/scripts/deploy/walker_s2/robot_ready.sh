@@ -7,7 +7,7 @@
 # 其余参数原样透传给 robot_control.py（如 --init-duration 20）
 set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROBOT_CTRL="$SCRIPT_DIR/../../../walker/walker_sdk_ros2/robot_control/robot_control.py"
+ROBOT_CTRL="$SCRIPT_DIR/../../../walker_s2/walker_sdk_ros2/robot_control/robot_control.py"
 
 if [ $# -eq 0 ]; then
     exec /usr/bin/python3 "$ROBOT_CTRL" --init
