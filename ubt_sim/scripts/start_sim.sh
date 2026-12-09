@@ -67,6 +67,8 @@ if [ "${UBT_SIM_TRANSPORT:-legacy_ros2}" = "rme" ] && [ "$ROBOT" = "tienkung_dex
     /usr/bin/python3 "$PROJECT_DIR/teleoperation/bridges/rme/rme_sim_bridge.py" \
         --config "$DEX_CFG" --joint-map "$RME_CFG" \
         --variant "$DEX_VARIANT" --robot-id tienkung_dex \
+        --labview-api "${LABVIEW_API_URL:-http://127.0.0.1/api/v1}" \
+        --beacon-target-port "${RME_SIM_BEACON_TARGET:-45679}" \
         --host "${RME_SIM_HOST:-127.0.0.1}" &
     BRIDGE_PID=$!
     echo "[INFO] RME sim bridge started (PID=$BRIDGE_PID, ports 8081/8082/8083/45678)"

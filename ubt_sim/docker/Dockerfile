@@ -59,3 +59,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends g++ make libzmq
 # 与容器内 run.sh init 共用同一份编译脚本，产物仍在 /opt/ubt_sim/walker_sdk_ros2_msgs
 COPY teleoperation/msgs/walker_s2 /opt/ubt_sim/msgs/walker_s2
 RUN bash /opt/ubt_sim/msgs/walker_s2/build.sh
+
+# ---- TienKung Dex ROS2 message packages（brainco/inspire/ros2_bridge）----
+# 固化到镜像，避免容器运行时因缺少消息包导致桥接退出。
+COPY teleoperation/msgs/tienkung_dex /opt/ubt_sim/msgs/tienkung_dex
+RUN bash /opt/ubt_sim/msgs/tienkung_dex/build.sh
+
+# ---- 安装 ubt_sim 到 Isaac Sim Python 3.11 ----
+# run.sh init 的第一步，固化到镜像避免运行时 ModuleNotFoundError。
+COPY . /ubt_sim
+RUN /isaac-sim/python.sh -m pip install --no-cache-dir -e /ubt_sim/source \
+    -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    && /isaac-sim/python.sh -m pip install --no-cache-dir "pyzmq>=25" \
+    -i https://pypi.tuna.tsinghua.edu.cn/simple

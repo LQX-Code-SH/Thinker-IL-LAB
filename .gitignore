@@ -82,6 +82,7 @@ ubt_IL/walker_s2/**/*.pyc
 ubt_IL/walker_s2/**/*.egg-info/
 ubt_sim/teleoperation/control/walker/camera_*.png
 .claude/plans/
+ubt_IL/output/
 ubt_IL/scripts/deploy/output/*
 .codebuddy/*
 ubt_IL/scripts/eval/output/*

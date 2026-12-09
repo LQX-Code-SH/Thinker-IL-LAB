@@ -34,12 +34,17 @@ services:
       dockerfile: docker/Dockerfile
     image: thinker-train:latest
     container_name: thinker-train
-    entrypoint: ["/bin/bash", "-lc"]
-    command: "sleep infinity"
+    entrypoint: []
+    command: ["sleep", "infinity"]
     volumes:
       - ${LABVIEW_DATA_DIR:-./ubt_IL/dataset}:/ubt_IL/dataset
       - ${LABVIEW_OUTPUT_DIR:-./ubt_IL/output}:/ubt_IL/output
       - ${LABVIEW_MODEL_DIR:-./ubt_IL/model}:/ubt_IL/model
+      - ./ubt_IL/scripts:/ubt_IL/scripts:ro
+      - ./ubt_IL/tienkung_dex:/ubt_IL/tienkung_dex:ro
+      - ./ubt_IL/walker_s2:/ubt_IL/walker_s2:ro
+      - ./ubt_IL/walker_c1:/ubt_IL/walker_c1:ro
+      - ./ubt_IL/tienkung_pro:/ubt_IL/tienkung_pro:ro
     networks:
       - thinker
     deploy:
@@ -58,17 +63,18 @@ services:
       dockerfile: docker/Dockerfile
     image: thinker-sim:latest
     container_name: thinker-sim
-    entrypoint: ["/bin/bash", "-c"]
-    command: "bash /ubt_sim/scripts/start_sim.sh"
+    entrypoint: []
+    command: ["/bin/bash", "/ubt_sim/scripts/start_sim.sh"]
     network_mode: host
     environment:
+      ACCEPT_EULA: "Y"
       DISPLAY: ${DISPLAY:-:0}
       XAUTHORITY: /root/.Xauthority
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
       UBT_SIM_TRANSPORT: ${UBT_SIM_TRANSPORT:-rme}
       UBT_SIM_TASK: ${UBT_SIM_TASK:-UBTSim-TienkungDex-Brainco-Parlor-v0}
       RME_SIM_HOST: 127.0.0.1
-      LABVIEW_API_URL: http://127.0.0.1/api/v1
+      LABVIEW_API_URL: https://127.0.0.1/api/v1
     volumes:
       - ./ubt_sim:/ubt_sim
       - ${LABVIEW_DATA_DIR:-./ubt_IL/dataset}:/ubt_IL/dataset

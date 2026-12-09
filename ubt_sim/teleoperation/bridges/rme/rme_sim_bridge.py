@@ -74,7 +74,13 @@ class SimGate:
             return True, "gate disabled"
         try:
             url = f"{self._api_url}/rme/lease?robot_id={self._robot_id}"
-            with urllib.request.urlopen(url, timeout=1) as response:
+            context = None
+            if url.startswith("https://"):
+                import ssl
+                context = ssl.create_default_context()
+                context.check_hostname = False
+                context.verify_mode = ssl.CERT_NONE
+            with urllib.request.urlopen(url, timeout=1, context=context) as response:
                 info = json.load(response)
             if not info.get("gate_allowed") or info.get("state") == "estopped":
                 return False, "LabView 租约不可用或急停生效"
@@ -371,7 +377,7 @@ class RmeSimBridge:
         if not self.args.dry_run:
             self.connect_zmq()
             loop = asyncio.get_running_loop()
-            asyncio.create_task(loop.run_in_executor(None, self._zmq_poll))
+            loop.run_in_executor(None, self._zmq_poll)
         else:
             self.enabled = True
             self.joint_states = {name: {"position": 0.0, "velocity": 0.0, "effort": 0.0}
