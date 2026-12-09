@@ -1,0 +1,33 @@
+{
+  "robot_id": "tienkung_dex",
+  "display_name": "TienKung Dex",
+  "transport": "rme",
+  "execution_target": "docker",
+  "rme_model": "tienkung_dex",
+  "rme_device_id": "tienkung_dex",
+  "hand_type": "brainco_6",
+  "action_dim": 13,
+  "joint_names": [
+    "right_shoulder_pitch",
+    "right_shoulder_roll",
+    "right_shoulder_yaw",
+    "right_elbow_pitch",
+    "right_wrist_yaw",
+    "right_wrist_pitch",
+    "right_wrist_roll",
+    "right_thumb_proximal",
+    "right_thumb_metacarpal",
+    "right_index_proximal",
+    "right_middle_proximal",
+    "right_ring_proximal",
+    "right_pinky_proximal"
+  ],
+  "camera_bindings": {
+    "head": "/ob_camera_head/color/image_raw"
+  },
+  "safety_limits": {
+    "min": [-3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "max": [3.14, 3.14, 3.14, 3.14, 3.14, 3.14, 3.14, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  },
+  "maturity": "dry_run"
+}

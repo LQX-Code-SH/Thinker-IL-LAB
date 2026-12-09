@@ -17,7 +17,16 @@ Thinker 机器人模仿学习工具链
 | 🤖 真机部署       | 模型推理与真机控制部署                        | ✅ 已完成 |
 | 🤖 支持机型      | 天工行者无疆（Walker TienKung Pro） / Walker S2 EDU 探索者 | ✅ 已发布 |
 | 🤖 扩展机型      | 天工行者 Dex（Walker TienKung Dex，Inspire / BrainCo 手型） / Walker C1 EDU 共创者（Walker C1 EDU） | ✅ 已发布（仿真 + 真机，2026-11） |
-| 🎮 LabView       | 一站式可视化交互界面 | 🚧 敬请期待 |
+| 🎮 Thinker-IL-LabView | 面向四机型与模仿学习全流程的一站式网页控制台 | 🚧 骨架已就绪 |
+
+## Thinker-IL-LabView 入口
+
+- [快速开始](docs/thinker_labview/quickstart.md)
+- [架构与 RME 集成边界](docs/thinker_labview/architecture.md)
+- [四机型支持矩阵](docs/thinker_labview/robot-matrix.md)
+- [控制台项目说明](thinker_labview/README.md)
+
+真机控制默认走 `ROBOT_TRANSPORT=rme`：LabView → RME station → bridge → dex_bridge → UDP；仿真短期保留 legacy ROS2-ZMQ。旧 Bridge2 链路仅在 `ROBOT_TRANSPORT=legacy_ros2` 时回滚启用。
 
 ## 效果展示
 

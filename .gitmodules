@@ -2,3 +2,6 @@
 	path = ubt_IL/lerobot
 	url = https://github.com/LQX-Code-SH/lerobot.git
 	branch = tienkung-patches
+[submodule "third_party/RobotMotion-Editor"]
+	path = third_party/RobotMotion-Editor
+	url = https://github.com/LQX-Code-SH/RobotMotion-Editor.git

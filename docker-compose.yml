@@ -1,0 +1,81 @@
+services:
+  # 常驻：LabView 应用层单容器（nginx + FastAPI + RME station + RME GUI）
+  lab:
+    build:
+      context: .
+      dockerfile: docker/thinker-lab/Dockerfile
+    image: thinker-lab:latest
+    container_name: thinker-lab
+    network_mode: host
+    environment:
+      LABVIEW_DATA_DIR: /ubt_IL/dataset
+      LABVIEW_OUTPUT_DIR: /ubt_IL/output
+      LABVIEW_MODEL_DIR: /ubt_IL/model
+      LABVIEW_CONFIG_DIR: /ubt_IL/config
+      LABVIEW_RME_STATION_URL: http://127.0.0.1:8090
+      LABVIEW_RME_GUI_URL: http://127.0.0.1/rme/
+      LABVIEW_ROBOT_TRANSPORT: ${ROBOT_TRANSPORT:-rme}
+      LABVIEW_EXECUTION_TARGET: ${EXECUTION_TARGET:-docker}
+      LABVIEW_TRAIN_CONTAINER: thinker-train
+    volumes:
+      - ${LABVIEW_DATA_DIR:-./ubt_IL/dataset}:/ubt_IL/dataset
+      - ${LABVIEW_OUTPUT_DIR:-./ubt_IL/output}:/ubt_IL/output
+      - ${LABVIEW_MODEL_DIR:-./ubt_IL/model}:/ubt_IL/model
+      - ${LABVIEW_CONFIG_DIR:-./ubt_IL/config}:/ubt_IL/config
+      - ${LABVIEW_CERT_DIR:-./certs}:/certs:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  # 按需：LeRobot 训练（只访问数据/模型，无硬件）
+  train:
+    profiles: ["train"]
+    build:
+      context: ./ubt_IL
+      dockerfile: docker/Dockerfile
+    image: thinker-train:latest
+    container_name: thinker-train
+    entrypoint: ["/bin/bash", "-lc"]
+    command: "sleep infinity"
+    volumes:
+      - ${LABVIEW_DATA_DIR:-./ubt_IL/dataset}:/ubt_IL/dataset
+      - ${LABVIEW_OUTPUT_DIR:-./ubt_IL/output}:/ubt_IL/output
+      - ${LABVIEW_MODEL_DIR:-./ubt_IL/model}:/ubt_IL/model
+    networks:
+      - thinker
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${GPU_COUNT:-1}
+              capabilities: [gpu]
+
+  # 按需：Isaac Sim 仿真（内置 rme_sim_bridge）
+  sim:
+    profiles: ["sim"]
+    build:
+      context: ./ubt_sim
+      dockerfile: docker/Dockerfile
+    image: thinker-sim:latest
+    container_name: thinker-sim
+    entrypoint: ["/bin/bash", "-c"]
+    command: "bash /ubt_sim/scripts/start_sim.sh"
+    network_mode: host
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /root/.Xauthority
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+      UBT_SIM_TRANSPORT: ${UBT_SIM_TRANSPORT:-rme}
+      UBT_SIM_TASK: ${UBT_SIM_TASK:-UBTSim-TienkungDex-Brainco-Parlor-v0}
+      RME_SIM_HOST: 127.0.0.1
+      LABVIEW_API_URL: http://127.0.0.1/api/v1
+    volumes:
+      - ./ubt_sim:/ubt_sim
+      - ${LABVIEW_DATA_DIR:-./ubt_IL/dataset}:/ubt_IL/dataset
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XAUTHORITY:-$HOME/.Xauthority}:/root/.Xauthority:ro
+    restart: "no"
+
+networks:
+  thinker:
+    driver: bridge

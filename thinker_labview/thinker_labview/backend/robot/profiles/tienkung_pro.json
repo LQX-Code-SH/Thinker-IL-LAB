@@ -1,0 +1,21 @@
+{
+  "robot_id": "tienkung_pro",
+  "display_name": "TienKung Pro",
+  "transport": "rme",
+  "execution_target": "docker",
+  "rme_model": "tienkung_pro",
+  "hand_type": "inspire_6",
+  "action_dim": 13,
+  "joint_names": [
+    "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint",
+    "right_elbow_pitch_joint", "right_elbow_yaw_joint", "right_wrist_pitch_joint", "right_wrist_roll_joint",
+    "right_thumb_joint", "right_index_joint", "right_middle_joint",
+    "right_ring_joint", "right_pinky_joint", "right_thumb_rotation_joint"
+  ],
+  "camera_bindings": {
+    "head": "/ob_camera_head/color/image_raw",
+    "bridge": "image_server ZMQ 5558"
+  },
+  "safety_limits": {},
+  "maturity": "dry_run"
+}

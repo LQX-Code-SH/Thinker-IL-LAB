@@ -57,8 +57,21 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-# --- Auto-start ROS2-ZMQ bridge (unless disabled) ---
-if [ -z "${UBT_SIM_NO_BRIDGE:-}" ]; then
+# --- RME-compatible bridge (UBT_SIM_TRANSPORT=rme) ---
+# 与 ROS2-ZMQ bridge 互斥：RME 模式下只启动 rme_sim_bridge，
+# 让 RobotMotion-Editor / LabView 像连真机一样连仿真容器。
+if [ "${UBT_SIM_TRANSPORT:-legacy_ros2}" = "rme" ] && [ "$ROBOT" = "tienkung_dex" ]; then
+    RME_CFG="${UBT_SIM_RME_JOINT_MAP:-$PROJECT_DIR/teleoperation/bridges/rme/joint_map_tienkung_dex.yaml}"
+    DEX_CFG="${UBT_SIM_TIENKUNG_DEX_BRIDGE_CONFIG:-$PROJECT_DIR/teleoperation/bridges/tienkung_dex/bridge_config.yaml}"
+    echo "[INFO] Starting TienKung Dex RME-compatible bridge (variant=$DEX_VARIANT)"
+    /usr/bin/python3 "$PROJECT_DIR/teleoperation/bridges/rme/rme_sim_bridge.py" \
+        --config "$DEX_CFG" --joint-map "$RME_CFG" \
+        --variant "$DEX_VARIANT" --robot-id tienkung_dex \
+        --host "${RME_SIM_HOST:-127.0.0.1}" &
+    BRIDGE_PID=$!
+    echo "[INFO] RME sim bridge started (PID=$BRIDGE_PID, ports 8081/8082/8083/45678)"
+    sleep 2
+elif [ -z "${UBT_SIM_NO_BRIDGE:-}" ]; then
     if [ -f /opt/ros/humble/setup.bash ]; then
         # ROS 2 setup.bash references unset vars (AMENT_TRACE_SETUP_FILES);
         # temporarily disable -u while sourcing.

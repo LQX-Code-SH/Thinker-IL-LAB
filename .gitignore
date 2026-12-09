@@ -85,7 +85,10 @@ ubt_sim/teleoperation/control/walker/camera_*.png
 ubt_IL/scripts/deploy/output/*
 .codebuddy/*
 ubt_IL/scripts/eval/output/*
+certs/
 docs/*
+!docs/thinker_labview/
+!docs/thinker_labview/**
 site/*
 mkdocs.yml
 

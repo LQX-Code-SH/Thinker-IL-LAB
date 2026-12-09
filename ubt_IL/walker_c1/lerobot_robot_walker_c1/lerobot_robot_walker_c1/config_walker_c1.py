@@ -140,7 +140,12 @@ class WalkerC1RobotConfig(RobotConfig):
     zmq_status_port: int = 5662    # Bridge2 PUB → LeRobot SUB (status)
     zmq_image_port: int = 5663     # relay PUB → LeRobot SUB (camera images)
     bridge_enabled: bool = True
-    bridge_script: str = "/ubt_IL/walker_c1/ros2_walker_c1_bridge.py"
+    # 真机默认走 RME shim；ROBOT_TRANSPORT=legacy_ros2 时回退 Bridge2。
+    bridge_script: str = (
+        "/ubt_IL/robot_bridge_rme/rme_bridge.py"
+        if os.environ.get("ROBOT_TRANSPORT", "rme") == "rme"
+        else "/ubt_IL/walker_c1/ros2_walker_c1_bridge.py"
+    )
 
     # ROS2 命名空间/话题（仿真与真机同构）
     ros_namespace: str = ""

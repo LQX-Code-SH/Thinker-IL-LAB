@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 
 from lerobot.cameras.configs import CameraConfig
@@ -45,7 +46,12 @@ class TienKungRobotConfig(RobotConfig):
     zmq_cmd_port: int = 5559       # LeRobot PUB → Bridge2 SUB
     zmq_status_port: int = 5560    # Bridge2 PUB → LeRobot SUB
     bridge_enabled: bool = True     # Auto-start Bridge2 subprocess
-    bridge_script: str = "/ubt_IL/tienkung_pro/ros2_deploy_bridge.py"  # Path to Bridge2 script (bind-mounted)
+    # 真机默认走 RME shim；ROBOT_TRANSPORT=legacy_ros2 时回退 Bridge2。
+    bridge_script: str = (
+        "/ubt_IL/robot_bridge_rme/rme_bridge.py"
+        if os.environ.get("ROBOT_TRANSPORT", "rme") == "rme"
+        else "/ubt_IL/tienkung_pro/ros2_deploy_bridge.py"
+    )
 
     # ROS2 topics (real robot defaults)
     ros_namespace: str = ""

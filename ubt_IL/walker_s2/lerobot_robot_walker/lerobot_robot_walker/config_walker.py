@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -97,7 +98,12 @@ class WalkerRobotConfig(RobotConfig):
     zmq_status_port: int = 5562    # Bridge2 PUB → LeRobot SUB (status)
     zmq_image_port: int = 5563     # Bridge2 PUB → LeRobot SUB (camera images)
     bridge_enabled: bool = True     # Auto-start Bridge2 subprocess
-    bridge_script: str = "/ubt_IL/walker_s2/ros2_walker_bridge.py"
+    # 真机默认走 RME shim；ROBOT_TRANSPORT=legacy_ros2 时回退 Bridge2。
+    bridge_script: str = (
+        "/ubt_IL/robot_bridge_rme/rme_bridge.py"
+        if os.environ.get("ROBOT_TRANSPORT", "rme") == "rme"
+        else "/ubt_IL/walker_s2/ros2_walker_bridge.py"
+    )
 
     # ROS2 topics (real robot defaults)
     ros_namespace: str = ""

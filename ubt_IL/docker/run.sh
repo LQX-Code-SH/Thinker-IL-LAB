@@ -3,6 +3,10 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/env.sh"
 
+# 真机默认走 RME shim；需要旧 Bridge2 时显式设置 legacy_ros2。
+ROBOT_TRANSPORT="${ROBOT_TRANSPORT:-rme}"
+export ROBOT_TRANSPORT
+
 # 捕获 DISPLAY（sudo 默认不传递），用于容器 X11 转发
 _HOST_DISPLAY="${DISPLAY:-}"
 
@@ -311,6 +315,14 @@ PY' >/dev/null 2>&1
 
         ERRORS=0
         WARNINGS=0
+
+        # RME shim（真机默认控制链）
+        if sudo docker exec "$CONTAINER_NAME" test -f /ubt_IL/robot_bridge_rme/rme_bridge.py; then
+            echo "[OK] RME bridge shim: available (ROBOT_TRANSPORT=$ROBOT_TRANSPORT)"
+        else
+            echo "[WARN] RME bridge shim: /ubt_IL/robot_bridge_rme/rme_bridge.py not found"
+            WARNINGS=$((WARNINGS + 1))
+        fi
 
         # 项目挂载
         if sudo docker exec "$CONTAINER_NAME" test -d /ubt_IL; then

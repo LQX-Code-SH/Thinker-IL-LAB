@@ -1,0 +1,55 @@
+# TienKung Dex: RME SDK 关节名/URDF 名 -> 仿真关节名
+# 来源：
+#   third_party/RobotMotion-Editor/bridge/dex/models/tienkung_dex/joint_map.py
+#   ubt_sim/teleoperation/control/tienkung_dex/constants.py:JOINT_ID_TO_SIM
+# 只列出可控组（arm/head/waist），leg 由运控独占。
+joint_targets:
+  left_shoulder_pitch: shoulder_pitch_l_joint
+  left_shoulder_roll: shoulder_roll_l_joint
+  left_shoulder_yaw: shoulder_yaw_l_joint
+  left_elbow_pitch: elbow_pitch_l_joint
+  left_wrist_yaw: elbow_yaw_l_joint
+  left_wrist_pitch: wrist_pitch_l_joint
+  left_wrist_roll: wrist_roll_l_joint
+  right_shoulder_pitch: shoulder_pitch_r_joint
+  right_shoulder_roll: shoulder_roll_r_joint
+  right_shoulder_yaw: shoulder_yaw_r_joint
+  right_elbow_pitch: elbow_pitch_r_joint
+  right_wrist_yaw: elbow_yaw_r_joint
+  right_wrist_pitch: wrist_pitch_r_joint
+  right_wrist_roll: wrist_roll_r_joint
+  head_yaw: head_yaw_joint
+  head_pitch: head_pitch_joint
+  waist_pitch: waist_pitch_joint
+  waist_roll: waist_roll_joint
+  waist_yaw: waist_yaw_joint
+
+# 仿真 status 里的名字 -> RME jointStates 的 SDK 名（状态回读）
+state_to_sdk:
+  shoulder_pitch_l_joint: left_shoulder_pitch
+  shoulder_roll_l_joint: left_shoulder_roll
+  shoulder_yaw_l_joint: left_shoulder_yaw
+  elbow_pitch_l_joint: left_elbow_pitch
+  elbow_yaw_l_joint: left_wrist_yaw
+  wrist_pitch_l_joint: left_wrist_pitch
+  wrist_roll_l_joint: left_wrist_roll
+  shoulder_pitch_r_joint: right_shoulder_pitch
+  shoulder_roll_r_joint: right_shoulder_roll
+  shoulder_yaw_r_joint: right_shoulder_yaw
+  elbow_pitch_r_joint: right_elbow_pitch
+  elbow_yaw_r_joint: right_wrist_yaw
+  wrist_pitch_r_joint: right_wrist_pitch
+  wrist_roll_r_joint: right_wrist_roll
+  head_yaw_joint: head_yaw
+  head_pitch_joint: head_pitch
+  waist_pitch_joint: waist_pitch
+  waist_roll_joint: waist_roll
+  waist_yaw_joint: waist_yaw
+  right_thumb_proximal_joint: right_thumb_proximal
+  right_thumb_metacarpal_joint: right_thumb_metacarpal
+  right_index_proximal_joint: right_index_proximal
+  right_middle_proximal_joint: right_middle_proximal
+  right_ring_proximal_joint: right_ring_proximal
+  right_pinky_proximal_joint: right_pinky_proximal
+
+controllable_groups: [arm, head, waist]

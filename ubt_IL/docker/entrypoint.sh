@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+# RME 模式不再强制构建旧 Bridge2 依赖的 ROS2 msgs。
+ROBOT_TRANSPORT="${ROBOT_TRANSPORT:-rme}"
+export ROBOT_TRANSPORT
+
 # Source ROS2 Humble environment
 if [ -f /opt/ros/humble/setup.bash ]; then
     source /opt/ros/humble/setup.bash
@@ -22,6 +26,10 @@ fi
 export FASTRTPS_DEFAULT_PROFILES_FILE=/opt/fastdds_no_shm.xml
 
 build_walker_ros2_msgs() {
+    if [ "$ROBOT_TRANSPORT" = "rme" ]; then
+        echo "[entrypoint] RME 模式：跳过 Walker Bridge2 ROS2 msgs 编译"
+        return 0
+    fi
     local walker_ws="/ubt_IL/walker_s2/walker_sdk_ros2"
     local walker_msgs="shm_msgs mc_state_msgs mc_task_msgs emb_task_msgs sys_task_msgs rosa_msgs ecat_task_msgs"
 
@@ -90,6 +98,10 @@ PY
 }
 
 build_tienkung_dex_ros2_msgs() {
+    if [ "$ROBOT_TRANSPORT" = "rme" ]; then
+        echo "[entrypoint] RME 模式：跳过 Dex Bridge2 ROS2 msgs 编译"
+        return 0
+    fi
     local dex_msgs_ws="/opt/tienkung_dex_msgs_ws"
     local dex_build_script="/ubt_IL/tienkung_dex/ros2_dex_msgs/build.sh"
 

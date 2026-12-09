@@ -1,0 +1,26 @@
+{
+  "robot_id": "walker_s2",
+  "display_name": "Walker S2",
+  "transport": "rme",
+  "execution_target": "docker",
+  "rme_model": "walker_s2",
+  "hand_type": "v4_7dof",
+  "action_dim": 31,
+  "joint_names": [
+    "L_elbow_roll_joint", "L_elbow_yaw_joint", "L_shoulder_pitch_joint",
+    "L_shoulder_roll_joint", "L_shoulder_yaw_joint", "L_wrist_pitch_joint", "L_wrist_roll_joint",
+    "R_elbow_roll_joint", "R_elbow_yaw_joint", "R_shoulder_pitch_joint",
+    "R_shoulder_roll_joint", "R_shoulder_yaw_joint", "R_wrist_pitch_joint", "R_wrist_roll_joint",
+    "head_pitch_joint", "head_yaw_joint", "waist_yaw_joint",
+    "left_thumb_swing", "left_thumb_mcp", "left_thumb_pip", "left_index_mcp",
+    "left_middle_mcp", "left_ring_mcp", "left_little_mcp",
+    "right_thumb_swing", "right_thumb_mcp", "right_thumb_pip", "right_index_mcp",
+    "right_middle_mcp", "right_ring_mcp", "right_little_mcp"
+  ],
+  "camera_bindings": {
+    "head": "/sensor/camera/head/color/raw",
+    "bridge": "walker_camera ZMQ 5563"
+  },
+  "safety_limits": {},
+  "maturity": "validated"
+}
